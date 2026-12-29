@@ -96,7 +96,12 @@ class JupiteroneConnector(BaseConnector):
         if response.status_code == 200:
             return RetVal(phantom.APP_SUCCESS, {})
 
-        return RetVal(action_result.set_status(phantom.APP_ERROR, JUPITERONE_ERR_EMPTY_RESPONSE.format(response.status_code)), None)
+        return RetVal(
+            action_result.set_status(
+                phantom.APP_ERROR, JUPITERONE_ERR_EMPTY_RESPONSE.format(response.status_code)
+            ),
+            None,
+        )
 
     def _process_html_response(self, response, action_result):
         """
@@ -165,7 +170,13 @@ class JupiteroneConnector(BaseConnector):
             resp_json = r.json()
         except Exception as e:
             error_msg = self._get_error_message_from_exception(e)
-            return RetVal(action_result.set_status(phantom.APP_ERROR, JUPITERONE_ERR_UNABLE_TO_PARSE_JSON_RESPONSE.format(error_msg)), None)
+            return RetVal(
+                action_result.set_status(
+                    phantom.APP_ERROR,
+                    JUPITERONE_ERR_UNABLE_TO_PARSE_JSON_RESPONSE.format(error_msg),
+                ),
+                None,
+            )
 
         message = self._get_error_from_response(status_code, resp_json)
         if message:
@@ -176,7 +187,9 @@ class JupiteroneConnector(BaseConnector):
             return RetVal(phantom.APP_SUCCESS, resp_json)
 
         # You should process the error returned in the json
-        message = "Error from server. Status Code: {} Data from server: {}".format(status_code, r.text.replace("{", "{{").replace("}", "}}"))
+        message = "Error from server. Status Code: {} Data from server: {}".format(
+            status_code, r.text.replace("{", "{{").replace("}", "}}")
+        )
 
         return RetVal(action_result.set_status(phantom.APP_ERROR, message), None)
 
@@ -218,7 +231,17 @@ class JupiteroneConnector(BaseConnector):
 
         return RetVal(action_result.set_status(phantom.APP_ERROR, message), None)
 
-    def _make_rest_call(self, url, action_result, headers=None, params=None, data=None, json=None, method="post", verify=True):
+    def _make_rest_call(
+        self,
+        url,
+        action_result,
+        headers=None,
+        params=None,
+        data=None,
+        json=None,
+        method="post",
+        verify=True,
+    ):
         """
         Make the REST call to the app.
 
@@ -241,13 +264,22 @@ class JupiteroneConnector(BaseConnector):
         try:
             request_func = getattr(requests, method)
         except AttributeError:
-            return RetVal(action_result.set_status(phantom.APP_ERROR, f"Invalid method: {method}"), resp_json)
+            return RetVal(
+                action_result.set_status(phantom.APP_ERROR, f"Invalid method: {method}"), resp_json
+            )
 
         try:
-            r = request_func(url, verify=verify, data=data, json=json, headers=headers, params=params, timeout=60)
+            r = request_func(
+                url, verify=verify, data=data, json=json, headers=headers, params=params, timeout=60
+            )
         except Exception as e:
             error_msg = self._get_error_message_from_exception(e)
-            return RetVal(action_result.set_status(phantom.APP_ERROR, JUPITERONE_ERR_CONNECTING_TO_SERVER.format(error_msg)), resp_json)
+            return RetVal(
+                action_result.set_status(
+                    phantom.APP_ERROR, JUPITERONE_ERR_CONNECTING_TO_SERVER.format(error_msg)
+                ),
+                resp_json,
+            )
 
         return self._process_response(r, action_result)
 
@@ -264,17 +296,31 @@ class JupiteroneConnector(BaseConnector):
         if parameter is not None:
             try:
                 if not float(parameter).is_integer():
-                    return (action_result.set_status(phantom.APP_ERROR, JUPITERONE_VALID_INT_MSG.format(key)), None)
+                    return (
+                        action_result.set_status(
+                            phantom.APP_ERROR, JUPITERONE_VALID_INT_MSG.format(key)
+                        ),
+                        None,
+                    )
 
                 parameter = int(parameter)
             except Exception:
-                return action_result.set_status(phantom.APP_ERROR, JUPITERONE_VALID_INT_MSG.format(key)), None
+                return action_result.set_status(
+                    phantom.APP_ERROR, JUPITERONE_VALID_INT_MSG.format(key)
+                ), None
 
             if parameter < 0:
-                return action_result.set_status(phantom.APP_ERROR, JUPITERONE_NON_NEG_INT_MSG.format(key)), None
+                return action_result.set_status(
+                    phantom.APP_ERROR, JUPITERONE_NON_NEG_INT_MSG.format(key)
+                ), None
 
             if not allow_zero and parameter == 0:
-                return (action_result.set_status(phantom.APP_ERROR, JUPITERONE_NON_NEG_NON_ZERO_INT_MSG.format(key)), None)
+                return (
+                    action_result.set_status(
+                        phantom.APP_ERROR, JUPITERONE_NON_NEG_NON_ZERO_INT_MSG.format(key)
+                    ),
+                    None,
+                )
 
         return phantom.APP_SUCCESS, parameter
 
@@ -297,7 +343,9 @@ class JupiteroneConnector(BaseConnector):
         data = {"query": query, "variables": {}}
 
         # make rest call
-        ret_val, response = self._make_rest_call(JUPITERONE_QUERY_ENDPOINT, action_result, json=data)
+        ret_val, response = self._make_rest_call(
+            JUPITERONE_QUERY_ENDPOINT, action_result, json=data
+        )
 
         if phantom.is_fail(ret_val):
             # the call to the 3rd party device or service failed, action result should contain all the error details
@@ -322,7 +370,12 @@ class JupiteroneConnector(BaseConnector):
         """
         items_list = list()
         while True:
-            ret_val, response = self._make_rest_call(action_result=action_result, url=JUPITERONE_QUERY_ENDPOINT, json=json_data, method="post")
+            ret_val, response = self._make_rest_call(
+                action_result=action_result,
+                url=JUPITERONE_QUERY_ENDPOINT,
+                json=json_data,
+                method="post",
+            )
             if phantom.is_fail(ret_val):
                 return action_result.get_status(), []
 
@@ -377,10 +430,16 @@ class JupiteroneConnector(BaseConnector):
                 cursor
             }
         }"""
-        data = {"query": query, "variables": {"query": user_query, "cursor": "", "includeDeleted": include_deleted}}
+        data = {
+            "query": query,
+            "variables": {"query": user_query, "cursor": "", "includeDeleted": include_deleted},
+        }
 
         ret_val, results = self._paginator(
-            action_result=action_result, endpoint=JUPITERONE_QUERY_ENDPOINT, json_data=data, max_results=max_results
+            action_result=action_result,
+            endpoint=JUPITERONE_QUERY_ENDPOINT,
+            json_data=data,
+            max_results=max_results,
         )
 
         if phantom.is_fail(ret_val):
@@ -446,7 +505,10 @@ class JupiteroneConnector(BaseConnector):
         self._api_key = config["api_key"]
         self._account_id = config["account_id"]
 
-        self._headers = {"Authorization": JUPITERONE_AUTHORIZATION_HEADER.format(self._api_key), "JupiterOne-Account": self._account_id}
+        self._headers = {
+            "Authorization": JUPITERONE_AUTHORIZATION_HEADER.format(self._api_key),
+            "JupiterOne-Account": self._account_id,
+        }
 
         return phantom.APP_SUCCESS
 
@@ -509,7 +571,8 @@ def main():
             headers["Referer"] = login_url
 
             print("Logging into Platform to get the session id")
-            r2 = requests.post(login_url, verify=False, data=data, headers=headers, timeout=60)  # nosemgrep
+            # nosemgrep: python.requests.security.disabled-cert-validation.disabled-cert-validation
+            r2 = requests.post(login_url, verify=False, data=data, headers=headers, timeout=60)
             session_id = r2.cookies["sessionid"]
         except Exception as e:
             print("Unable to get session id from the platform. Error: " + str(e))

@@ -43,9 +43,15 @@ JUPITERONE_SUCC_TEST_CONN_PASSED = "Test Connectivity Passed"
 JUPITERONE_NO_RESULTS_QUERY_PASSED = "No results found for the query"
 
 # Constants relating to 'get_error_message_from_exception'
-ERR_MSG_UNAVAILABLE = "Error message unavailable. Please check the asset configuration and|or action parameters."
+ERR_MSG_UNAVAILABLE = (
+    "Error message unavailable. Please check the asset configuration and|or action parameters."
+)
 
 # # Constants relating to "validate_integer"
 JUPITERONE_VALID_INT_MSG = "Please provide a valid integer value in the '{}' action parameter"
-JUPITERONE_NON_NEG_NON_ZERO_INT_MSG = "Please provide a valid non-zero positive integer value in the '{}' action parameter"
-JUPITERONE_NON_NEG_INT_MSG = "Please provide a valid non-negative integer value in the '{}' action parameter"
+JUPITERONE_NON_NEG_NON_ZERO_INT_MSG = (
+    "Please provide a valid non-zero positive integer value in the '{}' action parameter"
+)
+JUPITERONE_NON_NEG_INT_MSG = (
+    "Please provide a valid non-negative integer value in the '{}' action parameter"
+)
