@@ -30,7 +30,7 @@ from bs4 import BeautifulSoup
 from phantom.action_result import ActionResult
 from phantom.base_connector import BaseConnector
 
-from jupiterone_consts import *
+import jupiterone_consts as consts
 
 
 class RetVal(tuple):
@@ -66,7 +66,7 @@ class JupiteroneConnector(BaseConnector):
         :return: error message
         """
         error_code = None
-        error_msg = ERR_MSG_UNAVAILABLE
+        error_msg = consts.ERR_MSG_UNAVAILABLE
 
         try:
             if hasattr(e, "args"):
@@ -98,7 +98,7 @@ class JupiteroneConnector(BaseConnector):
 
         return RetVal(
             action_result.set_status(
-                phantom.APP_ERROR, JUPITERONE_ERR_EMPTY_RESPONSE.format(response.status_code)
+                phantom.APP_ERROR, consts.JUPITERONE_ERR_EMPTY_RESPONSE.format(response.status_code)
             ),
             None,
         )
@@ -124,7 +124,7 @@ class JupiteroneConnector(BaseConnector):
             split_lines = [x.strip() for x in split_lines if x.strip()]
             error_text = "\n".join(split_lines)
         except Exception:
-            error_text = JUPITERONE_UNABLE_TO_PARSE_ERR_DETAIL
+            error_text = consts.JUPITERONE_UNABLE_TO_PARSE_ERR_DETAIL
 
         if not error_text:
             error_text = "Empty response and no information received"
@@ -173,7 +173,7 @@ class JupiteroneConnector(BaseConnector):
             return RetVal(
                 action_result.set_status(
                     phantom.APP_ERROR,
-                    JUPITERONE_ERR_UNABLE_TO_PARSE_JSON_RESPONSE.format(error_msg),
+                    consts.JUPITERONE_ERR_UNABLE_TO_PARSE_JSON_RESPONSE.format(error_msg),
                 ),
                 None,
             )
@@ -276,7 +276,7 @@ class JupiteroneConnector(BaseConnector):
             error_msg = self._get_error_message_from_exception(e)
             return RetVal(
                 action_result.set_status(
-                    phantom.APP_ERROR, JUPITERONE_ERR_CONNECTING_TO_SERVER.format(error_msg)
+                    phantom.APP_ERROR, consts.JUPITERONE_ERR_CONNECTING_TO_SERVER.format(error_msg)
                 ),
                 resp_json,
             )
@@ -298,7 +298,7 @@ class JupiteroneConnector(BaseConnector):
                 if not float(parameter).is_integer():
                     return (
                         action_result.set_status(
-                            phantom.APP_ERROR, JUPITERONE_VALID_INT_MSG.format(key)
+                            phantom.APP_ERROR, consts.JUPITERONE_VALID_INT_MSG.format(key)
                         ),
                         None,
                     )
@@ -306,18 +306,18 @@ class JupiteroneConnector(BaseConnector):
                 parameter = int(parameter)
             except Exception:
                 return action_result.set_status(
-                    phantom.APP_ERROR, JUPITERONE_VALID_INT_MSG.format(key)
+                    phantom.APP_ERROR, consts.JUPITERONE_VALID_INT_MSG.format(key)
                 ), None
 
             if parameter < 0:
                 return action_result.set_status(
-                    phantom.APP_ERROR, JUPITERONE_NON_NEG_INT_MSG.format(key)
+                    phantom.APP_ERROR, consts.JUPITERONE_NON_NEG_INT_MSG.format(key)
                 ), None
 
             if not allow_zero and parameter == 0:
                 return (
                     action_result.set_status(
-                        phantom.APP_ERROR, JUPITERONE_NON_NEG_NON_ZERO_INT_MSG.format(key)
+                        phantom.APP_ERROR, consts.JUPITERONE_NON_NEG_NON_ZERO_INT_MSG.format(key)
                     ),
                     None,
                 )
@@ -344,17 +344,17 @@ class JupiteroneConnector(BaseConnector):
 
         # make rest call
         ret_val, response = self._make_rest_call(
-            JUPITERONE_QUERY_ENDPOINT, action_result, json=data
+            consts.JUPITERONE_QUERY_ENDPOINT, action_result, json=data
         )
 
         if phantom.is_fail(ret_val):
             # the call to the 3rd party device or service failed, action result should contain all the error details
             # for now the return is commented out, but after implementation, return from here
-            self.save_progress(JUPITERONE_ERR_TEST_CONN_FAILED)
+            self.save_progress(consts.JUPITERONE_ERR_TEST_CONN_FAILED)
             return action_result.get_status()
 
         # Return success
-        self.save_progress(JUPITERONE_SUCC_TEST_CONN_PASSED)
+        self.save_progress(consts.JUPITERONE_SUCC_TEST_CONN_PASSED)
         return action_result.set_status(phantom.APP_SUCCESS)
 
     def _paginator(self, action_result, endpoint, json_data, max_results):
@@ -372,7 +372,7 @@ class JupiteroneConnector(BaseConnector):
         while True:
             ret_val, response = self._make_rest_call(
                 action_result=action_result,
-                url=JUPITERONE_QUERY_ENDPOINT,
+                url=consts.JUPITERONE_QUERY_ENDPOINT,
                 json=json_data,
                 method="post",
             )
@@ -410,7 +410,7 @@ class JupiteroneConnector(BaseConnector):
 
         user_query = param["query"]
         include_deleted = param.get("include_deleted", False)
-        max_results = param.get("max_results", JUPITERONE_DEFAULT_LIMIT)
+        max_results = param.get("max_results", consts.JUPITERONE_DEFAULT_LIMIT)
         ret_val, max_results = self._validate_integer(action_result, max_results, "max_results")
         if phantom.is_fail(ret_val):
             return action_result.get_status()
@@ -437,7 +437,7 @@ class JupiteroneConnector(BaseConnector):
 
         ret_val, results = self._paginator(
             action_result=action_result,
-            endpoint=JUPITERONE_QUERY_ENDPOINT,
+            endpoint=consts.JUPITERONE_QUERY_ENDPOINT,
             json_data=data,
             max_results=max_results,
         )
@@ -449,7 +449,9 @@ class JupiteroneConnector(BaseConnector):
         action_result.update_summary({"total_results": result_count})
 
         if result_count == 0:
-            return action_result.set_status(phantom.APP_SUCCESS, JUPITERONE_NO_RESULTS_QUERY_PASSED)
+            return action_result.set_status(
+                phantom.APP_SUCCESS, consts.JUPITERONE_NO_RESULTS_QUERY_PASSED
+            )
 
         for result in results:
             action_result.add_data(result)
@@ -498,7 +500,7 @@ class JupiteroneConnector(BaseConnector):
         if not isinstance(self._state, dict):
             self.debug_print("Resetting the state file with the default format")
             self._state = {"app_version": self.get_app_json().get("app_version")}
-            return self.set_status(phantom.APP_ERROR, JUPITERONE_STATE_FILE_CORRUPT_ERR)
+            return self.set_status(phantom.APP_ERROR, consts.JUPITERONE_STATE_FILE_CORRUPT_ERR)
 
         # get the asset config
         config = self.get_config()
@@ -506,7 +508,7 @@ class JupiteroneConnector(BaseConnector):
         self._account_id = config["account_id"]
 
         self._headers = {
-            "Authorization": JUPITERONE_AUTHORIZATION_HEADER.format(self._api_key),
+            "Authorization": consts.JUPITERONE_AUTHORIZATION_HEADER.format(self._api_key),
             "JupiterOne-Account": self._account_id,
         }
 
