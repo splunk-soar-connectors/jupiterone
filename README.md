@@ -1,10 +1,10 @@
 # JupiterOne
 
-Publisher: JupiterOne Inc. \
-Connector Version: 1.0.2 \
-Product Vendor: JupiterOne Inc. \
-Product Name: JupiterOne \
-Minimum Product Version: 5.2.0
+Publisher: JupiterOne Inc. <br>
+Connector Version: 1.0.2 <br>
+Product Vendor: JupiterOne Inc. <br>
+Product Name: JupiterOne <br>
+Minimum Product Version: 7.0.0
 
 This app integrates with JupiterOne to perform investigative actions
 
@@ -19,14 +19,14 @@ VARIABLE | REQUIRED | TYPE | DESCRIPTION
 
 ### Supported Actions
 
-[test connectivity](#action-test-connectivity) - Validate the asset configuration for connectivity using supplied configuration parameters \
+[test connectivity](#action-test-connectivity) - Validate the asset configuration for connectivity using supplied configuration parameters <br>
 [run query](#action-run-query) - Run a search query
 
 ## action: 'test connectivity'
 
 Validate the asset configuration for connectivity using supplied configuration parameters
 
-Type: **test** \
+Type: **test** <br>
 Read only: **True**
 
 #### Action Parameters
@@ -41,7 +41,7 @@ No Output
 
 Run a search query
 
-Type: **investigate** \
+Type: **investigate** <br>
 Read only: **True**
 
 The <b>query </b> parameter accepts J1QL query (eg: find Record) as well as the full-text search. The full-text search query needs to enclosed in double-quotes("") (eg: "assets"). Please refer <a href='https://support.jupiterone.io/hc/en-us/articles/360022720434-J1QL-Query-Tutorial' target='_blank'>JupiterOne Query Language Tutorial</a> for J1QL reference. The <b>max_results</b> parameter overwrites the LIMIT if mentioned in the J1QL. (For instance, if query parameter has value "find Record LIMIT 20" and max_results parameter has value "10", the action would return 10 records. This implementation was added because the LIMIT in query accept values only between 1 and 250.).
@@ -229,7 +229,7 @@ ______________________________________________________________________
 
 Auto-generated Splunk SOAR Connector documentation.
 
-Copyright 2025 Splunk Inc.
+Copyright 2026 Splunk Inc.
 
 Licensed under the Apache License, Version 2.0 (the "License");
 you may not use this file except in compliance with the License.
