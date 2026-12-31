@@ -24,8 +24,8 @@
         }
     ],
     "license": "Copyright (c) JupiterOne Inc., 2022-2025",
-    "app_version": "1.0.2",
-    "utctime_updated": "2025-04-28T19:44:10.153268Z",
+    "app_version": "1.1.0",
+    "utctime_updated": "2026-12-31T23:33:34.202696Z",
     "package_name": "phantom_jupiterone",
     "main_module": "jupiterone_connector.py",
     "min_phantom_version": "7.0.0",

@@ -1,7 +1,7 @@
 # JupiterOne
 
 Publisher: JupiterOne Inc. <br>
-Connector Version: 1.0.2 <br>
+Connector Version: 1.1.0 <br>
 Product Vendor: JupiterOne Inc. <br>
 Product Name: JupiterOne <br>
 Minimum Product Version: 7.0.0
