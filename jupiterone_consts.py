@@ -1,4 +1,4 @@
-# File: jupiterone_consts.py
+# This source file is jupiterone_consts.py.
 #
 # Copyright (c) JupiterOne Inc., 2022-2025
 #

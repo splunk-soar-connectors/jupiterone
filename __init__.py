@@ -1,4 +1,4 @@
-# File: __init__.py
+# This source file is __init__.py.
 #
 # Copyright (c) JupiterOne Inc., 2022-2025
 #

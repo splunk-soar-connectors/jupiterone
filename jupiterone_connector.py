@@ -1,4 +1,4 @@
-# File: jupiterone_connector.py
+# This source file is jupiterone_connector.py.
 #
 # Copyright (c) JupiterOne Inc., 2022-2025
 #
@@ -573,7 +573,7 @@ def main():
             headers["Referer"] = login_url
 
             print("Logging into Platform to get the session id")
-            # nosemgrep: python.requests.security.disabled-cert-validation.disabled-cert-validation
+            # nosemgrep: python.requests.security.disabled-cert-validation.disabled-cert-validation  # noqa: ERA001
             r2 = requests.post(login_url, verify=False, data=data, headers=headers, timeout=60)
             session_id = r2.cookies["sessionid"]
         except Exception as e:
